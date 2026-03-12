@@ -1,0 +1,29 @@
+
+services:
+  app:
+    build: .
+    container_name: node-blog-crud
+    ports:
+      - "3000:3000"
+    environment:
+      - MONGO_URL=mongodb://mongo:27017/myBlog-DB
+    depends_on:
+      - mongodb
+    networks:
+      - app
+    
+  mongodb:
+    image: mongo:4.4
+    container_name: mongodb-blog-crud
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - app
+
+networks:
+  app:
+
+volumes:
+  mongo-data:
